@@ -17,7 +17,7 @@
 [ext_resource type="Script" uid="uid://dg32mkuqs5fyo" path="res://scripts/enemy/states/air_dashE.gd" id="13_vke1u"]
 [ext_resource type="Script" uid="uid://c1l2kch50gnh6" path="res://scripts/components/specialMeterComponent.gd" id="15_vke1u"]
 [ext_resource type="Script" uid="uid://bq5sh73kvggdn" path="res://scripts/enemy/states/attackE.gd" id="16_7hgl1"]
-[ext_resource type="Script" uid="uid://5bc62jcq34nk" path="res://scenes/enemy/special_attack.gd" id="18_aatwx"]
+[ext_resource type="Script" uid="uid://5bc62jcq34nk" path="res://scripts/enemy/states/special_attack.gd" id="18_aatwx"]
 [ext_resource type="Script" uid="uid://ddkw2a20y2cif" path="res://scripts/enemy/states/blockE.gd" id="18_eu7ko"]
 [ext_resource type="Script" uid="uid://co6qbopdlinlg" path="res://scripts/enemy/states/hurtE.gd" id="20_aatwx"]
 [ext_resource type="Script" uid="uid://csirm83vim3xp" path="res://scripts/enemy/states/guard_breakE.gd" id="20_h06g6"]

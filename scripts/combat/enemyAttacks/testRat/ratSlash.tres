@@ -6,6 +6,7 @@
 script = ExtResource("1_lxurm")
 special_name = "ratSlash"
 animation_name = &"projectile"
+is_ranged = true
 ex_enabled = true
 ex_animation_name = &"projectile"
 metadata/_custom_type_script = "uid://dqean8ijehqjn"

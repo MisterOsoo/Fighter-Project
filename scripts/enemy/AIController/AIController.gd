@@ -189,6 +189,30 @@ enum AIType { WILD, TRAINER }
 #endregion
 
 
+#region Shield Hit Retreat
+@export_group("Wild Shield Hit Retreat")
+@export var wild_retreat_on_shield_hit: bool = true
+@export_range(0.0, 100.0, 1.0) var wild_shield_retreat_ranged_chance: float = 50.0
+@export_range(0.0, 500.0, 5.0) var wild_shield_retreat_ranged_min_distance: float = 80.0
+@export_range(0.0, 100.0, 1.0) var wild_shield_retreat_dash_chance: float = 60.0
+@export_range(0.05, 3.0, 0.05) var wild_shield_retreat_walk_duration: float = 0.6
+@export_range(0.0, 500.0, 5.0) var wild_shield_retreat_distance: float = 150.0
+@export_range(0.0, 5.0, 0.05) var wild_shield_retreat_pause: float = 0.4
+@export_range(0.0, 5.0, 0.05) var wild_shield_retreat_cooldown: float = 0.8
+#endregion
+
+#region Shield Hit Retreat
+@export_group("Trainer Shield Hit Retreat")
+@export var trainer_retreat_on_shield_hit: bool = true
+@export_range(0.0, 100.0, 1.0) var trainer_shield_retreat_ranged_chance: float = 50.0
+@export_range(0.0, 500.0, 5.0) var trainer_shield_retreat_ranged_min_distance: float = 80.0
+@export_range(0.0, 100.0, 1.0) var trainer_shield_retreat_dash_chance: float = 60.0
+@export_range(0.05, 3.0, 0.05) var trainer_shield_retreat_walk_duration: float = 0.6
+@export_range(0.0, 500.0, 5.0) var trainer_shield_retreat_distance: float = 150.0
+@export_range(0.0, 5.0, 0.05) var trainer_shield_retreat_pause: float = 0.4
+@export_range(0.0, 5.0, 0.05) var trainer_shield_retreat_cooldown: float = 0.8
+#endregion
+
 #region Internal Variables
 
 var active_ai: Node
@@ -267,6 +291,14 @@ func apply_combat_settings() -> void:
 	)
 
 	var settings: Array[String] = [
+		"retreat_on_shield_hit",
+		"shield_retreat_ranged_chance",
+		"shield_retreat_ranged_min_distance",
+		"shield_retreat_dash_chance",
+		"shield_retreat_walk_duration",
+		"shield_retreat_distance",
+		"shield_retreat_pause",
+		"shield_retreat_cooldown",
 		"preferred_distance",
 		"decision_interval",
 		"attack_range",

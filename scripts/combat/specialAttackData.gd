@@ -10,6 +10,9 @@ class_name SpecialAttackData
 @export var special_name: String = "New Special"
 @export var animation_name: StringName = &"special"
 
+# AI uses this to choose projectiles after repositioning.
+@export var is_ranged: bool = false
+
 #endregion
 
 

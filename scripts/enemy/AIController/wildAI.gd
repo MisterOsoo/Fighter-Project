@@ -66,7 +66,27 @@ class_name WildAI
 @export var debug_retreat: bool = false
 #endregion
 
+#region Shield Hit Retreat
+@export_group("Shield Hit Retreat")
+@export var retreat_on_shield_hit: bool = true
+@export_range(0.0, 100.0, 1.0) var shield_retreat_ranged_chance: float = 50.0
+@export_range(0.0, 500.0, 5.0) var shield_retreat_ranged_min_distance: float = 80.0
+@export_range(0.0, 100.0, 1.0) var shield_retreat_dash_chance: float = 60.0
+@export_range(0.05, 3.0, 0.05) var shield_retreat_walk_duration: float = 0.6
+@export_range(0.0, 500.0, 5.0) var shield_retreat_distance: float = 150.0
+@export_range(0.0, 5.0, 0.05) var shield_retreat_pause: float = 0.4
+@export_range(0.0, 5.0, 0.05) var shield_retreat_cooldown: float = 0.8
+#endregion
+
 #region Internal Variables
+var retreat_ranged_pending: bool = false
+var shield_retreat_start_x: float = 0.0
+var shield_retreat_pending: bool = false
+var shield_retreat_active: bool = false
+var shield_retreat_walk_timer: float = 0.0
+var shield_retreat_cooldown_timer: float = 0.0
+var shield_retreat_pause_timer: float = 0.0
+
 var retreat_cooldown_timer: float = 0.0
 var retreat_delay_timer: float = 0.0
 var retreat_pending: bool = false
@@ -136,8 +156,13 @@ func _physics_process(delta: float) -> void:
 	special_cooldown_timer = maxf(special_cooldown_timer - delta, 0.0)
 	recovery_timer = maxf(recovery_timer - delta, 0.0)
 	retreat_cooldown_timer = maxf(retreat_cooldown_timer - delta, 0.0)
+	shield_retreat_cooldown_timer = maxf(shield_retreat_cooldown_timer - delta, 0.0)
+	shield_retreat_pause_timer = maxf(shield_retreat_pause_timer - delta, 0.0)
 	connect_retreat_signals()
 	if enemy.is_dead:
+		retreat_ranged_pending = false
+		shield_retreat_pending = false
+		shield_retreat_active = false
 		clear_defense()
 		cancel_approach()
 		enemy.stop_movement()
@@ -157,16 +182,21 @@ func _physics_process(delta: float) -> void:
 		attack_chain_blocked = false
 	was_attacking = enemy.isAttacking
 
+	if process_shield_retreat(delta):
+		return
+
 	# Defensive reactions remain available throughout post-attack recovery.
 	update_defense(delta)
 	# Recover from an expired guard request before checking movement eligibility.
 	finish_expired_block()
 	if enemy.isStunned:
+		retreat_ranged_pending = false
 		retreat_pending = false
 		clear_defense()
 		cancel_approach()
 		return
 	if enemy.isAttacking:
+		retreat_ranged_pending = false
 		if attack_state != null and attack_state.hit_confirmed:
 			attack_chain_hit = true
 		clear_defense()
@@ -180,6 +210,7 @@ func _physics_process(delta: float) -> void:
 			print(name, ": defense ended; resuming AI decisions")
 	was_defending = defending_now
 	if defending_now:
+		retreat_ranged_pending = false
 		cancel_approach()
 		enemy.stop_movement()
 		return
@@ -191,10 +222,16 @@ func _physics_process(delta: float) -> void:
 		enemy.stop_movement()
 		return
 	if not enemy.can_move():
+		retreat_ranged_pending = false
 		cancel_approach()
 		return
 	if not is_instance_valid(enemy.opponent):
+		retreat_ranged_pending = false
 		cancel_approach()
+		enemy.stop_movement()
+		return
+
+	if shield_retreat_pause_timer > 0.0:
 		enemy.stop_movement()
 		return
 
@@ -205,6 +242,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			update_movement()
 		return
+
+	if retreat_ranged_pending:
+		retreat_ranged_pending = false
+		if try_start_special(true):
+			return
 
 	if is_approaching_attack:
 		update_attack_approach(delta)
@@ -232,6 +274,9 @@ func start_recovery() -> void:
 func connect_retreat_signals() -> void:
 	if enemy == null:
 		return
+	if enemy.block_component != null and not enemy.block_component.use_player_input:
+		if not enemy.block_component.attack_blocked.is_connected(_on_own_shield_hit):
+			enemy.block_component.attack_blocked.connect(_on_own_shield_hit)
 	# Hit confirmations are observed directly so a combo's earlier hits
 	# are remembered even when EnemyAttackState starts its next attack.
 	for node in enemy.find_children("*", "activeFrameHitbox", true, false):
@@ -361,6 +406,85 @@ func try_back_jump() -> bool:
 		return false
 	enemy.jump(EnemyJumpState.JumpType.BACKWARD)
 	return enemy.fsm.current_state == state
+#endregion
+
+#region Shield Hit Retreat Logic
+func _on_own_shield_hit() -> void:
+	if not retreat_on_shield_hit or shield_retreat_cooldown_timer > 0.0:
+		return
+	if enemy == null or enemy.is_dead:
+		return
+	# Queue movement; never cancel real blockstun to escape a true blockstring.
+	retreat_ranged_pending = false
+	shield_retreat_pending = true
+	retreat_pending = false
+	cancel_approach()
+
+func finish_shield_retreat(completed: bool = false) -> void:
+	# Roll once only after actual retreat movement, never after an interruption.
+	retreat_ranged_pending = (
+		completed and shield_retreat_active
+		and absf(enemy.global_position.x - shield_retreat_start_x) > 1.0
+		and randf() * 100.0 < shield_retreat_ranged_chance
+	)
+	shield_retreat_pending = false
+	shield_retreat_active = false
+	shield_retreat_walk_timer = 0.0
+	shield_retreat_cooldown_timer = shield_retreat_cooldown
+	shield_retreat_pause_timer = shield_retreat_pause
+	recovery_timer = maxf(recovery_timer, shield_retreat_pause)
+	decision_timer = maxf(decision_timer, shield_retreat_pause)
+	enemy.stop_movement()
+
+func process_shield_retreat(delta: float) -> bool:
+	if not shield_retreat_pending and not shield_retreat_active:
+		return false
+	var block: BlockComponent = enemy.block_component
+	if (
+		not retreat_on_shield_hit or enemy.is_dead or enemy.isStunned
+		or enemy.isAttacking or not enemy.is_on_floor()
+		or not is_instance_valid(enemy.opponent)
+		or block == null or block.use_player_input or block.is_guard_broken
+	):
+		finish_shield_retreat()
+		return false
+	if block.blockstun_timer > 0.0:
+		enemy.stop_movement()
+		return true
+
+	# Release the AI hold as soon as blockstun permits repositioning.
+	clear_defense()
+	finish_expired_block()
+	if shield_retreat_active and enemy.is_in_dash_state():
+		return true
+	if not enemy.can_move():
+		finish_shield_retreat()
+		return false
+
+	var difference: float = enemy.opponent.global_position.x - enemy.global_position.x
+	if absf(difference) >= shield_retreat_distance or not has_retreat_space():
+		finish_shield_retreat(true)
+		return true
+
+	if shield_retreat_pending:
+		shield_retreat_pending = false
+		shield_retreat_active = true
+		shield_retreat_start_x = enemy.global_position.x
+		shield_retreat_walk_timer = shield_retreat_walk_duration
+		cancel_approach()
+		enemy.stop_movement()
+		if randf() * 100.0 < shield_retreat_dash_chance:
+			if try_back_dash():
+				# Complete the retreat when the dash ends; do not walk afterward.
+				shield_retreat_walk_timer = 0.0
+				return true
+
+	shield_retreat_walk_timer = maxf(shield_retreat_walk_timer - delta, 0.0)
+	if shield_retreat_walk_timer <= 0.0:
+		finish_shield_retreat(true)
+		return true
+	enemy.set_movement_direction(-signf(difference))
+	return true
 #endregion
 
 #region Defense Decision
@@ -512,7 +636,7 @@ func update_movement() -> void:
 #endregion
 
 #region Special Attack Decision
-func try_start_special() -> bool:
+func try_start_special(ranged_only: bool = false) -> bool:
 	if special_state == null:
 		find_special_state()
 	if special_state == null or equipped_specials.is_empty():
@@ -528,13 +652,19 @@ func try_start_special() -> bool:
 	if not is_instance_valid(enemy.opponent):
 		return false
 	var distance: float = absf(enemy.opponent.global_position.x - enemy.global_position.x)
-	if distance > special_range or randf() * 100.0 >= special_chance:
+	if distance > special_range:
+		return false
+	if ranged_only:
+		if distance < shield_retreat_ranged_min_distance:
+			return false
+	elif randf() * 100.0 >= special_chance:
 		return false
 
 	var candidates: Array[SpecialAttackData] = []
 	for special in equipped_specials:
 		if special != null and special.can_use(false):
-			candidates.append(special)
+			if not ranged_only or special.is_ranged:
+				candidates.append(special)
 	if candidates.is_empty():
 		return false
 	candidates.shuffle()

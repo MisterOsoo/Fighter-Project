@@ -19,6 +19,12 @@ enum DirectionMode {
 @export var speed: float = 400.0
 @export var direction: Vector2 = Vector2.RIGHT
 
+@export_group("Offscreen Cleanup")
+@export var destroy_when_offscreen: bool = true
+# Extra viewport pixels beyond the camera edge before destruction.
+@export_range(0.0, 500.0, 1.0, "or_greater")
+var offscreen_margin: float = 32.0
+
 #endregion
 
 
@@ -214,6 +220,20 @@ func _physics_process(delta: float) -> void:
 		return
 
 	global_position += direction * speed * delta
+	check_offscreen_cleanup()
+
+
+func check_offscreen_cleanup() -> void:
+	if not destroy_when_offscreen:
+		return
+
+	# Canvas transform includes the active camera's position, zoom and rotation.
+	var viewport_position: Vector2 = (
+		get_global_transform_with_canvas().origin
+	)
+	var visible_rect: Rect2 = get_viewport_rect().grow(offscreen_margin)
+	if not visible_rect.has_point(viewport_position):
+		destroy_bullet()
 
 #endregion
 

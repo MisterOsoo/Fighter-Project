@@ -6,5 +6,6 @@
 script = ExtResource("1_00ljn")
 special_name = "Rock Throw"
 animation_name = &"rockThrow"
+is_ranged = true
 ex_enabled = true
 metadata/_custom_type_script = "uid://dqean8ijehqjn"
