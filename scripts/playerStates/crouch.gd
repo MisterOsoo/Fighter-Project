@@ -1,4 +1,3 @@
-
 extends State
 class_name CrouchState
 
@@ -6,6 +5,7 @@ class_name CrouchState
 #region Animation Settings
 
 @export_group("Animation Settings")
+
 @export var crouch_animation: String = "crouch"
 
 #endregion
@@ -14,6 +14,7 @@ class_name CrouchState
 #region Attack Settings
 
 @export_group("Attack Settings")
+
 @export var heavy_input: StringName = &"heavyAtk"
 
 #endregion
@@ -22,6 +23,7 @@ class_name CrouchState
 #region Hurtbox Settings
 
 @export_group("Hurtboxes")
+
 @export var standing_hurtbox: Hurtbox
 @export var crouching_hurtbox: Hurtbox
 
@@ -54,8 +56,14 @@ func Enter() -> void:
 	player.velocity.x = 0.0
 	player.jump_horizontal_velocity = 0.0
 
+	# Reset airborne animation flags.
+	player.is_jumping = false
+	player.is_jump_transitioning = false
+	player.jump_transition_finished = false
+
 	set_crouching_hurtbox(true)
-	player.play_animation(crouch_animation)
+
+	play_crouch_animation(true)
 
 
 func Update(_delta: float) -> void:
@@ -82,8 +90,14 @@ func PhysicsUpdate(_delta: float) -> void:
 			request_crouch_heavy()
 			return
 
+	# Return to normal movement.
 	if not Input.is_action_pressed(player.crouch_input):
 		player.update_ground_state()
+		return
+
+	# Restore the crouch animation if another
+	# animation overwrites it.
+	play_crouch_animation()
 
 
 func Exit() -> void:
@@ -95,6 +109,52 @@ func Exit() -> void:
 
 	if not keep_crouching:
 		set_crouching_hurtbox(false)
+
+#endregion
+
+
+#region Animation Handling
+
+func play_crouch_animation(
+	force_restart: bool = false
+) -> void:
+	if player.anim == null:
+		return
+
+	if player.anim.sprite_frames == null:
+		return
+
+	if not player.anim.sprite_frames.has_animation(
+		crouch_animation
+	):
+		if force_restart:
+			push_warning(
+				"CrouchState: Missing animation: "
+				+ crouch_animation
+			)
+
+		return
+
+	# Force the correct animation upon entering crouch.
+	if force_restart:
+		player.anim.play(crouch_animation)
+		player.anim.set_frame_and_progress(0, 0.0)
+		return
+
+	# Restore crouching if another animation
+	# has overridden it.
+	if player.anim.animation != crouch_animation:
+		player.anim.play(crouch_animation)
+		player.anim.set_frame_and_progress(0, 0.0)
+		return
+
+	# Restart stopped looping animations.
+	# Non-looping crouches can hold their final pose.
+	if not player.anim.is_playing():
+		if player.anim.sprite_frames.get_animation_loop(
+			crouch_animation
+		):
+			player.anim.play(crouch_animation)
 
 #endregion
 

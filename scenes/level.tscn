@@ -12,10 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://3bclsgo1d1ya" path="res://assets/oak_woods_v1.0/tileset/oak_woods_tileset.png" id="8_82cfe"]
 [ext_resource type="Script" uid="uid://dymfqpyd8nmm0" path="res://scripts/components/groupCameraController.gd" id="8_ux5qa"]
 [ext_resource type="PackedScene" uid="uid://bv3u0dmwc1s0k" path="res://scenes/command_menu_ui.tscn" id="9_olg7q"]
-[ext_resource type="PackedScene" uid="uid://bv74bf0nm0nva" path="res://scenes/players/roxy.tscn" id="11_arp2o"]
 [ext_resource type="PackedScene" uid="uid://cyd8ahtaqegfy" path="res://scenes/health_bars.tscn" id="14_wc255"]
 [ext_resource type="PackedScene" uid="uid://b1toatsibbio4" path="res://scenes/super_bar.tscn" id="15_arp2o"]
 [ext_resource type="Script" uid="uid://bf2533d5724ux" path="res://scripts/components/trainingRegen.gd" id="16_arp2o"]
+[ext_resource type="PackedScene" uid="uid://gwloavenp71g" path="res://scenes/players/champrine.tscn" id="16_ux5qa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w7c3h"]
 size = Vector2(856, 34.5)
@@ -564,9 +564,6 @@ position = Vector2(446.00003, 421)
 scale = Vector2(1.3, 1.3)
 camera_controller = NodePath("../PhantomCamera2D/GroupCameraController")
 
-[node name="Roxy" parent="." unique_id=1208209418 instance=ExtResource("11_arp2o")]
-position = Vector2(373, 417)
-
 [node name="CommandMenuManager" type="Node" parent="." unique_id=506197021 node_paths=PackedStringArray("menu_ui")]
 script = ExtResource("8_8c41q")
 menu_duration = 7.0
@@ -585,3 +582,6 @@ layer = 0
 script = ExtResource("16_arp2o")
 special_meter_component_name = &"specialMeterComponent"
 metadata/_custom_type_script = "uid://bf2533d5724ux"
+
+[node name="champrine" parent="." unique_id=1208209418 instance=ExtResource("16_ux5qa")]
+position = Vector2(357, 424)

@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dq1wo7xx4vfdo" path="res://addons/activeFrameHitbox/components/activeFrameHitbox.gd" id="4_qgqdi"]
 [ext_resource type="Texture2D" uid="uid://crnk2ct1m4hnq" path="res://assets/rocks/A_Bunch_Of_Rocks_Revambed128x_By_verzatiledev.png" id="5_e2bn4"]
 [ext_resource type="Resource" uid="uid://x1gosj61slqb" path="res://scripts/combat/playerAttacks/roxy/light1Roxy.tres" id="5_qgqdi"]
+[ext_resource type="Texture2D" uid="uid://b7qjwpthloukw" path="res://assets/Street Brawler Roxy/Sheet/Character_9_sheet.png" id="5_qyche"]
 [ext_resource type="Script" uid="uid://dc5tduwafvjjj" path="res://scripts/frameVisability.gd" id="6_e2bn4"]
 [ext_resource type="Resource" uid="uid://bchves8mxxd4x" path="res://scripts/combat/playerAttacks/roxy/heavyNRoxy.tres" id="6_yvmn3"]
 [ext_resource type="Resource" uid="uid://nx8bxx0ag7w3" path="res://scripts/combat/playerAttacks/roxy/heavyDRoxy.tres" id="7_6pej0"]
@@ -63,6 +64,66 @@ region = Rect2(96, 960, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1b3y"]
 atlas = ExtResource("2_wlwla")
+region = Rect2(192, 960, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdscn"]
+atlas = ExtResource("5_qyche")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq4ii"]
+atlas = ExtResource("5_qyche")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05xb0"]
+atlas = ExtResource("5_qyche")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44qvg"]
+atlas = ExtResource("5_qyche")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2op7v"]
+atlas = ExtResource("5_qyche")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5umlp"]
+atlas = ExtResource("5_qyche")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu3oc"]
+atlas = ExtResource("5_qyche")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsn71"]
+atlas = ExtResource("5_qyche")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sk5g"]
+atlas = ExtResource("5_qyche")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xqom"]
+atlas = ExtResource("5_qyche")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj1l3"]
+atlas = ExtResource("5_qyche")
+region = Rect2(960, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjdx8"]
+atlas = ExtResource("5_qyche")
+region = Rect2(1056, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q70p8"]
+atlas = ExtResource("5_qyche")
+region = Rect2(0, 960, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf4u2"]
+atlas = ExtResource("5_qyche")
+region = Rect2(96, 960, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67j6k"]
+atlas = ExtResource("5_qyche")
 region = Rect2(192, 960, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_33nck"]
@@ -539,13 +600,54 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6umqu")
+"texture": SubResource("AtlasTexture_sdscn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_aoixx")
+"texture": SubResource("AtlasTexture_uq4ii")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t1b3y")
+"texture": SubResource("AtlasTexture_05xb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44qvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2op7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5umlp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu3oc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsn71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sk5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xqom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj1l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjdx8")
+}],
+"loop": 1,
+"name": &"crouch",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q70p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf4u2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67j6k")
 }],
 "loop": 0,
 "name": &"crouchblock",
