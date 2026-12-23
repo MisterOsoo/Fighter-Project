@@ -1,4 +1,3 @@
-
 extends State
 class_name JumpState
 
@@ -10,6 +9,17 @@ class_name JumpState
 @export var jump_input: StringName = &"jump"
 @export var light_input: StringName = &"lightAtk"
 @export var heavy_input: StringName = &"heavyAtk"
+
+#endregion
+
+
+#region Animation Settings
+
+@export_group("Animations")
+
+@export var jump_start_animation: String = "jumpstart"
+@export var jump_transition_animation: String = "jumptransition"
+@export var fall_animation: String = "fall"
 
 #endregion
 
@@ -27,11 +37,30 @@ class_name JumpState
 #endregion
 
 
+#region Initialization
+
+func _ready() -> void:
+	if player == null:
+		return
+
+	sync_animation_settings()
+
+
+func sync_animation_settings() -> void:
+	player.jumpstart_animation = jump_start_animation
+	player.jumptransition_animation = jump_transition_animation
+	player.fall_animation = fall_animation
+
+#endregion
+
+
 #region State Functions
 
 func Enter() -> void:
 	if player.is_dead or player.isStunned:
 		return
+
+	sync_animation_settings()
 
 	if player.is_on_floor():
 		var direction: float = Input.get_axis(
@@ -65,12 +94,13 @@ func PhysicsUpdate(_delta: float) -> void:
 		if player.air_dash_component.is_air_dashing:
 			return
 
-	# Check aerial attacks.
+	# Aerial movement.
 	if not player.is_on_floor():
 		if try_air_attack():
 			return
 
 		player.velocity.x = player.jump_horizontal_velocity
+
 		update_jump_animation()
 		return
 
@@ -100,35 +130,24 @@ func Exit() -> void:
 
 func try_air_attack() -> bool:
 	if attack_state == null:
-		print("JumpState: AttackState reference is missing.")
 		return false
 
 	if InputMap.has_action(light_input):
 		if Input.is_action_just_pressed(light_input):
-			print("JumpState: Air light input detected.")
-
 			if attack_state.air_light_attack == null:
-				print("JumpState: Air Light Attack resource is missing.")
 				return false
 
 			attack_state.request_attack(&"light")
 			transition_to("attack")
-
-			print("JumpState: Requested transition to AttackState.")
 			return true
 
 	if InputMap.has_action(heavy_input):
 		if Input.is_action_just_pressed(heavy_input):
-			print("JumpState: Air heavy input detected.")
-
 			if attack_state.air_heavy_attack == null:
-				print("JumpState: Air Heavy Attack resource is missing.")
 				return false
 
 			attack_state.request_attack(&"heavy")
 			transition_to("attack")
-
-			print("JumpState: Requested transition to AttackState.")
 			return true
 
 	return false
@@ -139,31 +158,49 @@ func try_air_attack() -> bool:
 #region Animation Handling
 
 func update_jump_animation() -> void:
-	if player.anim == null:
+	if player.anim == null or player.anim.sprite_frames == null:
 		return
 
+	# Ascending.
+	# BasePlayer.start_jump() already starts this animation.
+	# Only play it again if another animation replaced it.
 	if player.velocity.y < 0.0:
 		if not player.is_jump_transitioning:
 			if not player.jump_transition_finished:
-				player.play_animation(
-					player.jumpstart_animation
-				)
+				if player.anim.animation != jump_start_animation:
+					player.play_animation(
+						jump_start_animation
+					)
+
 		return
 
+	# Reaching the peak of the jump.
 	if not player.is_jump_transitioning:
 		if not player.jump_transition_finished:
-			player.is_jump_transitioning = true
-			player.play_animation(
-				player.jumptransition_animation
-			)
-			return
 
+			if player.anim.sprite_frames.has_animation(
+				jump_transition_animation
+			):
+				player.is_jump_transitioning = true
+
+				player.play_animation(
+					jump_transition_animation
+				)
+
+				return
+
+			# Skip missing transition animation.
+			player.jump_transition_finished = true
+
+	# Wait for transition animation to finish.
 	if player.is_jump_transitioning:
 		return
 
+	# Falling.
 	if player.jump_transition_finished:
-		player.play_animation(
-			player.fall_animation
-		)
+		if player.anim.animation != fall_animation:
+			player.play_animation(
+				fall_animation
+			)
 
 #endregion

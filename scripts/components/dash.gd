@@ -36,7 +36,9 @@ var dash_buffer_frames: int = 10
 #region Run Settings
 
 @export_group("Run Settings")
+
 @export var enable_running: bool = true
+@export var enable_dash_button_running: bool = true
 
 #endregion
 
@@ -93,6 +95,8 @@ var current_dash_duration: float = 0.0
 var is_forward_dash: bool = true
 var run_after_dash: bool = false
 
+var dash_started_with_button: bool = false
+
 #endregion
 
 
@@ -101,6 +105,7 @@ var run_after_dash: bool = false
 var buffered_dash_direction: int = 0
 var buffer_frames_remaining: int = 0
 var buffered_run_request: bool = false
+var buffered_dash_button: bool = false
 
 #endregion
 
@@ -134,22 +139,24 @@ func _physics_process(delta: float) -> void:
 	if not enable_dash_buffer:
 		clear_dash_buffer()
 
-	# Update the existing input buffer.
 	update_dash_buffer()
 
-	# Continue reading inputs during a dash
+	# Continue reading inputs during dashes
 	# and during dash cooldown.
 	handle_dash_input()
 
-	# Cancel a buffered run if its direction is released.
+	# Cancel buffered running if direction is released.
 	if buffered_run_request:
 		if get_input_direction() != buffered_dash_direction:
 			buffered_run_request = false
 
+		elif buffered_dash_button:
+			if not is_dash_button_held():
+				buffered_run_request = false
+
 	# Active dash.
 	if is_dashing:
-		if get_input_direction() != dash_direction:
-			run_after_dash = false
+		update_run_request()
 
 		dash_timer -= delta
 
@@ -158,7 +165,7 @@ func _physics_process(delta: float) -> void:
 
 		return
 
-	# Execute buffered dash when cooldown ends.
+	# Execute a buffered dash when available.
 	try_execute_buffered_dash()
 
 #endregion
@@ -177,10 +184,24 @@ func handle_dash_input() -> void:
 		if Input.is_action_just_pressed(dash_input):
 			var direction: int = input_direction
 
+			# Running requires an actual forward input.
+			var wants_to_run: bool = (
+				enable_running
+				and enable_dash_button_running
+				and input_direction != 0
+				and input_direction == get_facing_direction()
+			)
+
+			# Neutral dash defaults to forward.
 			if direction == 0:
 				direction = get_facing_direction()
 
-			request_dash(direction, false)
+			request_dash(
+				direction,
+				wants_to_run,
+				true
+			)
+
 			clear_double_tap()
 			return
 
@@ -209,6 +230,13 @@ func get_facing_direction() -> int:
 	return 1
 
 
+func is_dash_button_held() -> bool:
+	if not InputMap.has_action(dash_input):
+		return false
+
+	return Input.is_action_pressed(dash_input)
+
+
 func check_double_tap() -> void:
 	var direction: int = 0
 
@@ -227,7 +255,12 @@ func check_double_tap() -> void:
 			and direction == get_facing_direction()
 		)
 
-		request_dash(direction, wants_to_run)
+		request_dash(
+			direction,
+			wants_to_run,
+			false
+		)
+
 		clear_double_tap()
 
 	else:
@@ -242,11 +275,45 @@ func clear_double_tap() -> void:
 #endregion
 
 
+#region Run Handling
+
+func update_run_request() -> void:
+	if not run_after_dash:
+		return
+
+	if not enable_running:
+		run_after_dash = false
+		return
+
+	if not is_forward_dash:
+		run_after_dash = false
+		return
+
+	# Forward direction must remain held.
+	if get_input_direction() != dash_direction:
+		run_after_dash = false
+		return
+
+	# Button-initiated running requires the
+	# dash button to remain held through the dash.
+	if dash_started_with_button:
+		if not enable_dash_button_running:
+			run_after_dash = false
+			return
+
+		if not is_dash_button_held():
+			run_after_dash = false
+			return
+
+#endregion
+
+
 #region Dash Requests
 
 func request_dash(
 	direction: int,
-	wants_to_run: bool = false
+	wants_to_run: bool = false,
+	using_dash_button: bool = false
 ) -> void:
 	if player == null or player.fsm == null:
 		return
@@ -258,19 +325,28 @@ func request_dash(
 
 	# Execute immediately when available.
 	if can_dash():
-		execute_dash(direction, wants_to_run)
+		execute_dash(
+			direction,
+			wants_to_run,
+			using_dash_button
+		)
 		return
 
 	# Buffer inputs during an active dash
 	# or its remaining cooldown.
 	if enable_dash_buffer:
 		if is_dashing or cooldown_timer > 0.0:
-			buffer_dash(direction, wants_to_run)
+			buffer_dash(
+				direction,
+				wants_to_run,
+				using_dash_button
+			)
 
 
 func execute_dash(
 	direction: int,
-	wants_to_run: bool
+	wants_to_run: bool,
+	using_dash_button: bool = false
 ) -> void:
 	if not can_dash():
 		return
@@ -283,8 +359,8 @@ func execute_dash(
 	clear_dash_buffer()
 	clear_double_tap()
 
-	# The FSM ignores transitions into its current state.
-	# Restart the dash directly when chaining immediately.
+	# Restart the dash directly if chaining
+	# while already inside DashState.
 	if player.fsm.current_state is DashState:
 		start_dash(requested_direction)
 	else:
@@ -293,12 +369,16 @@ func execute_dash(
 	if not is_dashing:
 		return
 
+	dash_started_with_button = using_dash_button
+
 	run_after_dash = (
 		enable_running
 		and wants_to_run
 		and is_forward_dash
 		and get_input_direction() == direction
 	)
+
+	update_run_request()
 
 #endregion
 
@@ -307,7 +387,8 @@ func execute_dash(
 
 func buffer_dash(
 	direction: int,
-	wants_to_run: bool
+	wants_to_run: bool,
+	using_dash_button: bool = false
 ) -> void:
 	buffered_dash_direction = direction
 
@@ -317,6 +398,8 @@ func buffer_dash(
 		wants_to_run
 		and enable_running
 	)
+
+	buffered_dash_button = using_dash_button
 
 	# A new dash takes priority over running.
 	run_after_dash = false
@@ -347,8 +430,13 @@ func try_execute_buffered_dash() -> bool:
 
 	var direction: int = buffered_dash_direction
 	var wants_to_run: bool = buffered_run_request
+	var using_dash_button: bool = buffered_dash_button
 
-	execute_dash(direction, wants_to_run)
+	execute_dash(
+		direction,
+		wants_to_run,
+		using_dash_button
+	)
 
 	return is_dashing
 
@@ -357,6 +445,7 @@ func clear_dash_buffer() -> void:
 	buffered_dash_direction = 0
 	buffer_frames_remaining = 0
 	buffered_run_request = false
+	buffered_dash_button = false
 
 
 func has_buffered_dash() -> bool:
@@ -429,6 +518,7 @@ func start_dash(direction: int) -> void:
 
 	is_dashing = true
 	run_after_dash = false
+	dash_started_with_button = false
 
 	dash_direction = 1 if direction >= 0 else -1
 
@@ -448,8 +538,7 @@ func start_dash(direction: int) -> void:
 
 	clear_double_tap()
 
-	# Restart the animation when chaining
-	# consecutive dashes in the same direction.
+	# Restart the animation when chaining dashes.
 	if player.anim and player.anim.sprite_frames:
 		var animation_name: String = get_dash_animation()
 
@@ -521,6 +610,7 @@ func stop_dash() -> void:
 
 	is_dashing = false
 	run_after_dash = false
+	dash_started_with_button = false
 	dash_timer = 0.0
 
 	if player:

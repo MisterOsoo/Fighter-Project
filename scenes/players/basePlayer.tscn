@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://cucr5ryoyd5vx" path="res://scripts/playerStates/crouch.gd" id="20_wq7h6"]
 [ext_resource type="Script" uid="uid://b2vbvqmtqo8jh" path="res://scripts/components/EXVisualEffects.gd" id="23_jw02x"]
 [ext_resource type="Script" uid="uid://cedxp0fuv0ppp" path="res://scripts/playerStates/guard_break.gd" id="24_ra05w"]
+[ext_resource type="Script" uid="uid://djaou5rd6bju" path="res://scripts/components/movement_vfx_component.gd" id="25_ubqn5"]
 
 [node name="basePlayer" type="CharacterBody2D" unique_id=1208209418 node_paths=PackedStringArray("visuals", "dash_component", "air_dash_component", "block_component") groups=["player"]]
 collision_layer = 2
@@ -69,6 +70,12 @@ hitstun_duration = 0.6
 metadata/_custom_type_script = "uid://dq1wo7xx4vfdo"
 
 [node name="projectilePoint" type="Marker2D" parent="Visuals" unique_id=1931063390]
+
+[node name="jumpLandPoint" type="Marker2D" parent="Visuals" unique_id=1182381475]
+
+[node name="forwardDashPoint" type="Marker2D" parent="Visuals" unique_id=417703941]
+
+[node name="backDashPoint" type="Marker2D" parent="Visuals" unique_id=1252952832]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1359002574]
 script = ExtResource("9_ur7pv")
@@ -156,3 +163,6 @@ metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
 [node name="guardBreak" type="Node" parent="FiniteStateMachine" unique_id=1661162790]
 script = ExtResource("24_ra05w")
 metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
+
+[node name="MovementVFXComponent" type="Node" parent="." unique_id=1465679360]
+script = ExtResource("25_ubqn5")

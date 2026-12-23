@@ -1,12 +1,86 @@
 [gd_scene format=3 uid="uid://gwloavenp71g"]
 
 [ext_resource type="PackedScene" uid="uid://c21qvs2sw4o0l" path="res://scenes/players/basePlayer.tscn" id="1_m2acf"]
+[ext_resource type="Texture2D" uid="uid://bg28q61c0iym3" path="res://assets/Champrine/spriteSheet/Back Dash.png" id="2_m1k22"]
 [ext_resource type="Texture2D" uid="uid://cccmcljdhfumn" path="res://assets/Champrine/spriteSheet/idle.png" id="2_rtrmp"]
+[ext_resource type="Texture2D" uid="uid://bj6lsoemdskua" path="res://assets/Champrine/spriteSheet/Block.png" id="2_wgnv6"]
 [ext_resource type="Texture2D" uid="uid://d2b56chin78s3" path="res://assets/Champrine/spriteSheet/Walk Back.png" id="3_0obc0"]
+[ext_resource type="Texture2D" uid="uid://cchgloqrahyr2" path="res://assets/Champrine/spriteSheet/Forward Dash.png" id="3_3463q"]
 [ext_resource type="Texture2D" uid="uid://cbmejcfvghciq" path="res://assets/Champrine/spriteSheet/Walk Forward.png" id="4_h7mk1"]
+[ext_resource type="Texture2D" uid="uid://bw71sysc4nqv1" path="res://assets/Champrine/spriteSheet/Fall.png" id="4_tspbl"]
+[ext_resource type="Texture2D" uid="uid://cu1weyegp72ie" path="res://assets/Champrine/spriteSheet/Run.png" id="5_tspbl"]
+[ext_resource type="Texture2D" uid="uid://cv0ikg66gm35w" path="res://assets/Champrine/spriteSheet/Jump.png" id="6_wgnv6"]
+[ext_resource type="PackedScene" uid="uid://ckj7vbdha76dv" path="res://scenes/vfx/jumpDust.tscn" id="11_otpmi"]
+[ext_resource type="PackedScene" uid="uid://cslp4c3rnhrsd" path="res://scenes/vfx/landDust.tscn" id="12_0ecym"]
+[ext_resource type="PackedScene" uid="uid://b8yn6fqlb5nqn" path="res://scenes/vfx/forwardDashDust.tscn" id="13_etwdb"]
+[ext_resource type="PackedScene" uid="uid://ime5uxvlqbu6" path="res://scenes/vfx/backDashDust.tscn" id="14_a5eju"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_56pq6"]
 radius = 13.009612
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l12yy"]
+atlas = ExtResource("2_wgnv6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfmrn"]
+atlas = ExtResource("2_wgnv6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7pcb"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sarqo"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2pnm"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4lni"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrbqa"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uicc1"]
+atlas = ExtResource("2_m1k22")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6a1w"]
+atlas = ExtResource("3_3463q")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggri1"]
+atlas = ExtResource("3_3463q")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7tkd"]
+atlas = ExtResource("3_3463q")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l66bs"]
+atlas = ExtResource("3_3463q")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnig2"]
+atlas = ExtResource("3_3463q")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmhod"]
+atlas = ExtResource("3_3463q")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0reae"]
+atlas = ExtResource("3_3463q")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75fwj"]
+atlas = ExtResource("4_tspbl")
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1k22"]
 atlas = ExtResource("2_rtrmp")
@@ -30,6 +104,38 @@ region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wqyav"]
 atlas = ExtResource("2_rtrmp")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er40p"]
+atlas = ExtResource("6_wgnv6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6h4f"]
+atlas = ExtResource("4_tspbl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vfbh"]
+atlas = ExtResource("5_tspbl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qve3y"]
+atlas = ExtResource("5_tspbl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uxuj"]
+atlas = ExtResource("5_tspbl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg214"]
+atlas = ExtResource("5_tspbl")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7jqu"]
+atlas = ExtResource("5_tspbl")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpmnb"]
+atlas = ExtResource("5_tspbl")
 region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2j1o"]
@@ -84,6 +190,74 @@ region = Rect2(320, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_l12yy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfmrn")
+}],
+"loop": 0,
+"name": &"block",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7pcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sarqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2pnm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4lni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrbqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uicc1")
+}],
+"loop": 0,
+"name": &"dashBack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6a1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggri1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7tkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l66bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnig2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmhod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0reae")
+}],
+"loop": 0,
+"name": &"dashForward",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75fwj")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_m1k22")
 }, {
 "duration": 1.0,
@@ -103,6 +277,48 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er40p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6h4f")
+}],
+"loop": 0,
+"name": &"jumpStart",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6h4f")
+}],
+"loop": 0,
+"name": &"jumpTransition",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vfbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qve3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uxuj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg214")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7jqu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpmnb")
+}],
+"loop": 1,
+"name": &"run",
 "speed": 12.0
 }, {
 "frames": [{
@@ -169,7 +385,8 @@ shape = SubResource("CircleShape2D_56pq6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="0" unique_id=1473583544]
 sprite_frames = SubResource("SpriteFrames_a4qce")
-animation = &"walkBack"
+animation = &"dashBack"
+frame = 1
 
 [node name="HurtboxCollision" type="CollisionShape2D" parent="Visuals/Hurtbox" parent_id_path=PackedInt32Array(1319678047) index="0" unique_id=118394127]
 position = Vector2(-1, 3)
@@ -188,13 +405,52 @@ debug_color = Color(1, 0.41, 0.71, 0.3)
 [node name="projectilePoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="4" unique_id=1931063390]
 position = Vector2(18, 0)
 
+[node name="jumpLandPoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="5" unique_id=1182381475]
+position = Vector2(-3, 22)
+
+[node name="forwardDashPoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="6" unique_id=417703941]
+position = Vector2(-9, 22)
+
+[node name="backDashPoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="7" unique_id=1252952832]
+position = Vector2(7, 22)
+
+[node name="AirDashComponent" parent="." index="6" unique_id=637463712]
+air_dash_speed = 220.0
+
 [node name="DashComponent" parent="." index="7" unique_id=1120109285]
-forward_dash_speed = 250.0
+forward_dash_speed = 200.0
+forward_dash_duration = 0.3
 backward_dash_speed = 200.0
+forward_dash_animation = "dashForward"
+backward_dash_animation = "dashBack"
 
 [node name="move" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="1" unique_id=1076819026]
 walk_forward_animation = "walk"
 walk_backward_animation = "walkBack"
 
+[node name="jump" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="2" unique_id=1737627805 node_paths=PackedStringArray("attack_state")]
+jump_start_animation = "jumpStart"
+jump_transition_animation = "jumpTransition"
+attack_state = NodePath("../attack")
+
 [node name="airDash" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="5" unique_id=1735521113 node_paths=PackedStringArray("attack_state")]
 attack_state = NodePath("../attack")
+
+[node name="MovementVFXComponent" parent="." index="11" unique_id=1465679360 node_paths=PackedStringArray("player", "dash_component", "air_dash_component", "jump_marker", "landing_marker", "forward_dash_marker", "backward_dash_marker")]
+player = NodePath("..")
+dash_component = NodePath("../DashComponent")
+air_dash_component = NodePath("../AirDashComponent")
+jump_vfx = ExtResource("11_otpmi")
+jump_marker = NodePath("../Visuals/jumpLandPoint")
+jump_offset = Vector2(0, -10)
+landing_vfx = ExtResource("12_0ecym")
+landing_marker = NodePath("../Visuals/jumpLandPoint")
+landing_offset = Vector2(0, -20)
+forward_dash_vfx = ExtResource("13_etwdb")
+forward_dash_marker = NodePath("../Visuals/forwardDashPoint")
+forward_dash_offset = Vector2(0, -15)
+backward_dash_vfx = ExtResource("14_a5eju")
+backward_dash_marker = NodePath("../Visuals/backDashPoint")
+backward_dash_offset = Vector2(0, -15)
+enable_forward_air_dash_vfx = false
+enable_backward_air_dash_vfx = false

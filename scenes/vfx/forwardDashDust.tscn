@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b8yn6fqlb5nqn"]
+
+[ext_resource type="Texture2D" uid="uid://bv7astu6pfgx8" path="res://assets/vfx/dash/Effect (21)1.png" id="1_l2meh"]
+[ext_resource type="Texture2D" uid="uid://d2ny6idq1oqdd" path="res://assets/vfx/dash/Effect (21)2.png" id="2_ijc6c"]
+[ext_resource type="Texture2D" uid="uid://d2ovwa4oarq6k" path="res://assets/vfx/dash/Effect (21)3.png" id="3_eu76k"]
+[ext_resource type="Texture2D" uid="uid://xiibvc26acnj" path="res://assets/vfx/dash/Effect (21)4.png" id="4_53uco"]
+[ext_resource type="Texture2D" uid="uid://kvivlvf165db" path="res://assets/vfx/dash/Effect (21)5.png" id="5_p4o0n"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j3a6j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l2meh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ijc6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eu76k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_53uco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p4o0n")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="DashDust" type="AnimatedSprite2D" unique_id=77042388]
+position = Vector2(0, -18)
+sprite_frames = SubResource("SpriteFrames_j3a6j")

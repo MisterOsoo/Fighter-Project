@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ckj7vbdha76dv"]
+
+[ext_resource type="Texture2D" uid="uid://dl12mkxki2ylu" path="res://assets/vfx/fall/Effect (12)1.png" id="1_3sse4"]
+[ext_resource type="Texture2D" uid="uid://bbvfpr2fw83aa" path="res://assets/vfx/fall/Effect (12)2.png" id="2_m0eer"]
+[ext_resource type="Texture2D" uid="uid://grj32i20ikys" path="res://assets/vfx/fall/Effect (12)3.png" id="3_gneru"]
+[ext_resource type="Texture2D" uid="uid://n5mctahf2ny4" path="res://assets/vfx/fall/Effect (12)4.png" id="4_6s7lr"]
+[ext_resource type="Texture2D" uid="uid://scu8x0tcpjtq" path="res://assets/vfx/fall/Effect (12)5.png" id="5_yfkjs"]
+[ext_resource type="Texture2D" uid="uid://cra2s8uxngh3s" path="res://assets/vfx/fall/Effect (12)6.png" id="6_5wejf"]
+[ext_resource type="Texture2D" uid="uid://dcghlymns20oy" path="res://assets/vfx/fall/Effect (12)7.png" id="7_51rwa"]
+[ext_resource type="Texture2D" uid="uid://dgxvscae761c2" path="res://assets/vfx/fall/Effect (12)8.png" id="8_uwc3n"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bl2nw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3sse4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_m0eer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gneru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6s7lr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yfkjs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5wejf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_51rwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uwc3n")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="JumpDust" type="AnimatedSprite2D" unique_id=2140098835]
+position = Vector2(2, -8.999999)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_bl2nw")
+frame = 7
+frame_progress = 1.0

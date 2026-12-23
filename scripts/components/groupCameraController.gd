@@ -1,4 +1,3 @@
-
 extends Node
 class_name GroupCameraController
 
@@ -8,6 +7,10 @@ class_name GroupCameraController
 @export_group("Camera Settings")
 
 @export var phantom_camera: PhantomCamera2D
+@export var camera: Camera2D
+
+@export_range(-500.0, 500.0, 0.1)
+var y_offset: float = 7.0
 
 #endregion
 
@@ -29,12 +32,17 @@ var current_enemy: Node2D
 
 var update_queued: bool = false
 
+var combat_effects: Node
+
 #endregion
 
 
 #region Initialization
 
 func _ready() -> void:
+	# Process after normal camera updates.
+	process_priority = 100
+
 	if phantom_camera == null:
 		phantom_camera = get_parent() as PhantomCamera2D
 
@@ -42,9 +50,24 @@ func _ready() -> void:
 		push_warning(
 			"GroupCameraController: PhantomCamera2D not assigned."
 		)
+		set_process(false)
 		return
 
-	# Find the initial player and enemy.
+	if camera == null:
+		camera = get_viewport().get_camera_2d()
+
+	combat_effects = get_node_or_null(
+		"/root/CombatEffects"
+	)
+
+	# Prevent the two offsets from stacking.
+	var follow_offset: Vector2 = (
+		phantom_camera.follow_offset
+	)
+
+	follow_offset.y = 0.0
+	phantom_camera.follow_offset = follow_offset
+
 	update_camera_targets()
 
 	# Detect creatures entering or leaving the scene.
@@ -61,6 +84,50 @@ func _ready() -> void:
 		get_tree().node_removed.connect(
 			_on_node_removed
 		)
+
+#endregion
+
+
+#region Camera Processing
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(camera):
+		camera = get_viewport().get_camera_2d()
+
+	if camera == null:
+		return
+
+	update_camera_offset()
+
+#endregion
+
+
+#region Camera Offset
+
+func update_camera_offset() -> void:
+	var shake_y: float = 0.0
+
+	# Preserve the existing CombatEffects screen shake.
+	if is_instance_valid(combat_effects):
+		var shake_camera: Camera2D = (
+			combat_effects.get("shake_camera") as Camera2D
+		)
+
+		if shake_camera == camera:
+			var shake_offset: Vector2 = (
+				combat_effects.get("shake_offset")
+			)
+
+			shake_y = shake_offset.y
+
+	# Maintain the vertical offset.
+	var target_offset: float = y_offset + shake_y
+
+	if not is_equal_approx(
+		camera.offset.y,
+		target_offset
+	):
+		camera.offset.y = target_offset
 
 #endregion
 
@@ -114,8 +181,6 @@ func _on_node_added(_node: Node) -> void:
 
 
 func _on_node_removed(node: Node) -> void:
-	# Only refresh when one of our followed characters
-	# or their ancestors leaves the scene.
 	if is_instance_valid(current_player):
 		if node == current_player or node.is_ancestor_of(
 			current_player
@@ -130,7 +195,6 @@ func _on_node_removed(node: Node) -> void:
 			queue_target_refresh()
 			return
 
-	# Also refresh for other removed group members.
 	if node.is_in_group(player_group):
 		queue_target_refresh()
 		return

@@ -550,8 +550,10 @@ limit_right = 854
 limit_bottom = 460
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
-[node name="GroupCameraController" type="Node" parent="PhantomCamera2D" unique_id=228707927]
+[node name="GroupCameraController" type="Node" parent="PhantomCamera2D" unique_id=228707927 node_paths=PackedStringArray("phantom_camera", "camera")]
 script = ExtResource("8_ux5qa")
+phantom_camera = NodePath("..")
+camera = NodePath("../../Camera2D")
 metadata/_custom_type_script = "uid://dymfqpyd8nmm0"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=317994434]
