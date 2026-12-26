@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://s7r5p7mkgi5t"]
 
 [ext_resource type="Script" uid="uid://bha5a6ed1x3i6" path="res://scripts/components/interactableComponent.gd" id="1_irc5x"]
-[ext_resource type="Script" uid="uid://b81487vxa0e58" path="res://scripts/overworld/NPC/base_npc.gd" id="1_txqkl"]
+[ext_resource type="Script" uid="uid://b81487vxa0e58" path="res://scripts/dungeon/NPC/base_npc.gd" id="1_txqkl"]
 
 [node name="BaseNpc" type="StaticBody2D" unique_id=1201806571 node_paths=PackedStringArray("visuals", "anim", "interactable")]
 script = ExtResource("1_txqkl")

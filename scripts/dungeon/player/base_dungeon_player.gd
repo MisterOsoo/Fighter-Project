@@ -1,4 +1,3 @@
-
 @tool
 extends CharacterBody2D
 class_name BaseOWPlayer
@@ -11,8 +10,11 @@ class_name BaseOWPlayer
 @export var move_speed: float = 200.0
 @export var run_speed: float = 350.0
 
-@export var acceleration: float = 1200.0
-@export var deceleration: float = 1500.0
+@export var acceleration: float = 3000.0
+@export var deceleration: float = 4000.0
+
+@export var instant_direction_change: bool = true
+@export var instant_stop: bool = false
 
 #endregion
 
@@ -146,15 +148,41 @@ func handle_movement(delta: float) -> void:
 		target_speed = run_speed
 
 	if movement_direction != Vector2.ZERO:
+
+		var target_velocity: Vector2 = (
+			movement_direction * target_speed
+		)
+
+		if instant_direction_change:
+
+			# Immediately remove opposing horizontal momentum.
+			if velocity.x * movement_direction.x < 0.0:
+				velocity.x = 0.0
+
+			# Immediately remove opposing vertical momentum.
+			if velocity.y * movement_direction.y < 0.0:
+				velocity.y = 0.0
+
+			# Prevent sideways sliding when turning.
+			if is_zero_approx(movement_direction.x):
+				velocity.x = 0.0
+
+			if is_zero_approx(movement_direction.y):
+				velocity.y = 0.0
+
 		velocity = velocity.move_toward(
-			movement_direction * target_speed,
+			target_velocity,
 			acceleration * delta
 		)
+
 	else:
-		velocity = velocity.move_toward(
-			Vector2.ZERO,
-			deceleration * delta
-		)
+		if instant_stop:
+			velocity = Vector2.ZERO
+		else:
+			velocity = velocity.move_toward(
+				Vector2.ZERO,
+				deceleration * delta
+			)
 
 
 func stop_movement() -> void:

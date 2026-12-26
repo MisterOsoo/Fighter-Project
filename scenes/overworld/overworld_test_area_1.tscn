@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://8y73uoxd0vnj"]
+
+[node name="overworldTestArea1" type="Node2D" unique_id=1098375416]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1567913549]
+offset_top = 80.0
+offset_right = 855.0
+offset_bottom = 476.0
+color = Color(0.481677, 0.5429357, 0.14644042, 1)

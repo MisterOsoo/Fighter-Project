@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crtjh4u3nvbxv"]
 
-[ext_resource type="Script" uid="uid://bxqnqeslp7mkm" path="res://scripts/overworld/player/base_ow_player.gd" id="1_0lclb"]
+[ext_resource type="Script" uid="uid://bxqnqeslp7mkm" path="res://scripts/dungeon/player/base_dungeon_player.gd" id="1_0lclb"]
 
 [node name="baseOWPlayer" type="CharacterBody2D" unique_id=503157946 node_paths=PackedStringArray("visuals", "anim")]
 collision_layer = 2
