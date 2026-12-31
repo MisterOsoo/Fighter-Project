@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://bt4yrqvo2sqvp"]
+
+[ext_resource type="Script" uid="uid://baru8ib5ws770" path="res://scripts/combat/attackData.gd" id="1_muug4"]
+[ext_resource type="Resource" uid="uid://cqf27hr8uxquh" path="res://scripts/combat/playerAttacks/Champrine/light2Champ.tres" id="1_toatl"]
+
+[resource]
+script = ExtResource("1_muug4")
+attack_name = "light1"
+animation_name = &"light1"
+next_light_attack = ExtResource("1_toatl")
+cancel_start_frame = 3
+cancel_end_frame = 3
+require_hit_to_cancel = true
+blockstun_duration = 0.4
+metadata/_custom_type_script = "uid://baru8ib5ws770"

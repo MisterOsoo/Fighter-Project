@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://1qwcb3inov8s"]
+
+[ext_resource type="Texture2D" uid="uid://xa515rsx364v" path="res://assets/Champrine/spriteSheet/rock air dash.png" id="1_twdxf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1hmj"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id1er"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn72k"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cas7"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdwyt"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87oy7"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd1sv"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sycjl"]
+atlas = ExtResource("1_twdxf")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0lg5h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1hmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id1er")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn72k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cas7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdwyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87oy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd1sv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sycjl")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="airDashRock" type="AnimatedSprite2D" unique_id=563554112]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_0lg5h")
+frame = 7
+frame_progress = 1.0
+offset = Vector2(-2.835, -0.825)

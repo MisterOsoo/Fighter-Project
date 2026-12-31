@@ -12,11 +12,12 @@
 [ext_resource type="Script" uid="uid://dc5tduwafvjjj" path="res://scripts/frameVisability.gd" id="6_e2bn4"]
 [ext_resource type="Resource" uid="uid://bchves8mxxd4x" path="res://scripts/combat/playerAttacks/roxy/heavyNRoxy.tres" id="6_yvmn3"]
 [ext_resource type="Resource" uid="uid://nx8bxx0ag7w3" path="res://scripts/combat/playerAttacks/roxy/heavyDRoxy.tres" id="7_6pej0"]
+[ext_resource type="Script" uid="uid://db0mlvlk0g63p" path="res://scripts/combat/components/grabHitbox.gd" id="8_5lxhh"]
 [ext_resource type="Resource" uid="uid://bwtjkggj2fbe0" path="res://scripts/combat/playerAttacks/roxy/airHeavyRoxy.tres" id="8_6pej0"]
 [ext_resource type="PackedScene" uid="uid://c4fy8nlherb0c" path="res://scenes/projectiles/rock.tscn" id="11_fwi31"]
+[ext_resource type="Resource" uid="uid://n0e0ta4big0d" path="res://scripts/combat/playerAttacks/roxy/crouchLightRoxy.tres" id="13_5rcgn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_db88c"]
-radius = 14.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80sf2"]
 atlas = ExtResource("2_wlwla")
@@ -114,6 +115,42 @@ region = Rect2(960, 0, 96, 96)
 atlas = ExtResource("5_qyche")
 region = Rect2(1056, 0, 96, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hoph"]
+atlas = ExtResource("5_qyche")
+region = Rect2(0, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhn8h"]
+atlas = ExtResource("5_qyche")
+region = Rect2(96, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yv38"]
+atlas = ExtResource("5_qyche")
+region = Rect2(192, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndv53"]
+atlas = ExtResource("5_qyche")
+region = Rect2(288, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxd32"]
+atlas = ExtResource("5_qyche")
+region = Rect2(384, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2at8r"]
+atlas = ExtResource("5_qyche")
+region = Rect2(480, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag3et"]
+atlas = ExtResource("5_qyche")
+region = Rect2(672, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n5oy"]
+atlas = ExtResource("5_qyche")
+region = Rect2(864, 864, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01vki"]
+atlas = ExtResource("5_qyche")
+region = Rect2(1056, 864, 96, 96)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_q70p8"]
 atlas = ExtResource("5_qyche")
 region = Rect2(0, 960, 96, 96)
@@ -201,6 +238,30 @@ region = Rect2(864, 1248, 96, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_vcvme"]
 atlas = ExtResource("2_wlwla")
 region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwfko"]
+atlas = ExtResource("5_qyche")
+region = Rect2(0, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qucsa"]
+atlas = ExtResource("5_qyche")
+region = Rect2(96, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76lbv"]
+atlas = ExtResource("5_qyche")
+region = Rect2(192, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e24ql"]
+atlas = ExtResource("5_qyche")
+region = Rect2(288, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prtc3"]
+atlas = ExtResource("5_qyche")
+region = Rect2(480, 672, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwcln"]
+atlas = ExtResource("5_qyche")
+region = Rect2(576, 672, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1nypm"]
 atlas = ExtResource("2_wlwla")
@@ -641,6 +702,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_8hoph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhn8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yv38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndv53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxd32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2at8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag3et")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n5oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01vki")
+}],
+"loop": 0,
+"name": &"crouchLight",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_q70p8")
 }, {
 "duration": 1.0,
@@ -723,6 +816,29 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fall",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwfko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qucsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76lbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e24ql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prtc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwcln")
+}],
+"loop": 0,
+"name": &"grab",
 "speed": 12.0
 }, {
 "frames": [{
@@ -1107,6 +1223,12 @@ size = Vector2(35, 54)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gcfvf"]
 size = Vector2(44, 31)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwfko"]
+size = Vector2(33, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cvrk"]
+size = Vector2(44, 55)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_t1b3y"]
 radius = 51.24451
 
@@ -1122,13 +1244,13 @@ metadata/collision_preset_name = &"character"
 metadata/collision_preset_id = &"5636937737735867000"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=502901929]
-position = Vector2(0, 15)
+position = Vector2(0, 19)
 shape = SubResource("CircleShape2D_db88c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="0" unique_id=1646768769]
 position = Vector2(0, -18)
 sprite_frames = SubResource("SpriteFrames_a4qce")
-animation = &"crouchblock"
+animation = &"idle"
 
 [node name="HurtboxCollision" type="CollisionShape2D" parent="Visuals/Hurtbox" parent_id_path=PackedInt32Array(1319678047) index="0" unique_id=2093701564]
 position = Vector2(0, 1)
@@ -1136,12 +1258,8 @@ shape = SubResource("RectangleShape2D_6umqu")
 debug_color = Color(1, 0.41, 0.71, 0.3)
 
 [node name="crouchHurtbox" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="2" unique_id=1238168306 node_paths=PackedStringArray("character", "health_component")]
-collision_layer = 8
-collision_mask = 0
 character = NodePath("../..")
 health_component = NodePath("../../HealthComponent")
-metadata/collision_preset_name = &"hurtbox"
-metadata/collision_preset_id = &"6076034784126792474"
 
 [node name="HurtboxCollision" type="CollisionShape2D" parent="Visuals/crouchHurtbox" index="0" unique_id=1520140101]
 position = Vector2(0, 14.5)
@@ -1287,10 +1405,53 @@ position = Vector2(24, 14.5)
 shape = SubResource("RectangleShape2D_gcfvf")
 debug_color = Color(1, 1, 0, 0.3)
 
-[node name="projectilePoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="9" unique_id=1931063390]
+[node name="crouchLight" type="Area2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="9" unique_id=1379764197 node_paths=PackedStringArray("character", "animated_sprite")]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("4_qgqdi")
+character = NodePath("../..")
+animated_sprite = NodePath("../AnimatedSprite2D")
+attack_animation = "crouchLight"
+active_frames = Array[int]([4, 5])
+damage = 10
+knockback = 50.0
+knockup = 20.0
+knockback_duration = 0.6
+hitstun_duration = 0.6
+impact_fx_scene = ExtResource("3_vcvme")
+blockstun_duration = 0.35
+metadata/_custom_type_script = "uid://dq1wo7xx4vfdo"
+metadata/collision_preset_name = &"hitbox"
+metadata/collision_preset_id = &"6727274713129075"
+
+[node name="HitboxCollision" type="CollisionShape2D" parent="Visuals/crouchLight" index="0" unique_id=1340426395]
+visible = false
+position = Vector2(32.5, 3)
+shape = SubResource("RectangleShape2D_dwfko")
+debug_color = Color(1, 1, 0, 0.3)
+
+[node name="GrabHitbox" type="Area2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="10" unique_id=1923272096 node_paths=PackedStringArray("character", "animated_sprite")]
+position = Vector2(34, -2)
+collision_layer = 32
+collision_mask = 8
+script = ExtResource("8_5lxhh")
+character = NodePath("../..")
+animated_sprite = NodePath("../AnimatedSprite2D")
+grab_animation = "grab"
+active_frames = Array[int]([3])
+metadata/_custom_type_script = "uid://db0mlvlk0g63p"
+metadata/collision_preset_name = &"grab"
+metadata/collision_preset_id = &"2508917331388017956"
+
+[node name="GrabCollision" type="CollisionShape2D" parent="Visuals/GrabHitbox" index="0" unique_id=1853146629]
+position = Vector2(-12, 2.5)
+shape = SubResource("RectangleShape2D_1cvrk")
+debug_color = Color(0.65, 0.15, 1, 0.4)
+
+[node name="projectilePoint" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="11" unique_id=1931063390]
 position = Vector2(27, -5)
 
-[node name="rock" type="Sprite2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="10" unique_id=1201216778 node_paths=PackedStringArray("animated_sprite")]
+[node name="rock" type="Sprite2D" parent="Visuals" parent_id_path=PackedInt32Array(890805793) index="12" unique_id=1201216778 node_paths=PackedStringArray("animated_sprite")]
 position = Vector2(-6, -40)
 texture = ExtResource("5_e2bn4")
 region_enabled = true
@@ -1342,6 +1503,7 @@ attack_state = NodePath("../attack")
 [node name="attack" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="3" unique_id=1005707244]
 light_attack = ExtResource("5_qgqdi")
 heavy_attack = ExtResource("6_yvmn3")
+crouch_light_attack = ExtResource("13_5rcgn")
 crouch_heavy_attack = ExtResource("7_6pej0")
 air_heavy_attack = ExtResource("8_6pej0")
 jump_input = &"jump"
@@ -1349,3 +1511,6 @@ jump_input = &"jump"
 [node name="crouch" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="10" unique_id=1866627877 node_paths=PackedStringArray("standing_hurtbox", "crouching_hurtbox")]
 standing_hurtbox = NodePath("../../Visuals/Hurtbox")
 crouching_hurtbox = NodePath("../../Visuals/crouchHurtbox")
+
+[node name="grab" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(1321618913) index="12" unique_id=1848630702 node_paths=PackedStringArray("grab_hitbox")]
+grab_hitbox = NodePath("../../Visuals/GrabHitbox")

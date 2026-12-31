@@ -8,6 +8,7 @@ const bullet_hitbox := "bullet hitbox"
 const floor := "floor"
 const playerInteract := "playerInteract"
 const interactable := "interactable"
+const grab := "grab"
 
 static func all() -> PackedStringArray:
 	return PackedStringArray([
@@ -17,5 +18,6 @@ static func all() -> PackedStringArray:
 		bullet_hitbox,
 		floor,
 		playerInteract,
-		interactable
+		interactable,
+		grab
 	])

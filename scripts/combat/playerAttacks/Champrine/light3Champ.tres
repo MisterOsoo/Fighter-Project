@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://dr22ecq5qmnfe"]
+
+[ext_resource type="Script" uid="uid://baru8ib5ws770" path="res://scripts/combat/attackData.gd" id="1_i3qfo"]
+
+[resource]
+script = ExtResource("1_i3qfo")
+attack_name = "light3"
+animation_name = &"light3"
+cancel_start_frame = 5
+cancel_end_frame = 7
+require_hit_to_cancel = true
+jump_cancelable = true
+metadata/_custom_type_script = "uid://baru8ib5ws770"

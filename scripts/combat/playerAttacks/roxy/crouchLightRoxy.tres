@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://n0e0ta4big0d"]
+
+[ext_resource type="Script" uid="uid://baru8ib5ws770" path="res://scripts/combat/attackData.gd" id="1_2ivyv"]
+[ext_resource type="Resource" uid="uid://nx8bxx0ag7w3" path="res://scripts/combat/playerAttacks/roxy/heavyDRoxy.tres" id="1_ju7a2"]
+[ext_resource type="Resource" uid="uid://dbmnf5vlf3fgf" path="res://scripts/combat/playerAttacks/roxy/light2Roxy.tres" id="2_balpw"]
+
+[resource]
+script = ExtResource("1_2ivyv")
+attack_name = "crouchLight"
+animation_name = &"crouchLight"
+next_light_attack = ExtResource("2_balpw")
+next_heavy_attack = ExtResource("1_ju7a2")
+cancel_start_frame = 6
+cancel_end_frame = 8
+require_hit_to_cancel = true
+blockstun_duration = 0.35
+metadata/_custom_type_script = "uid://baru8ib5ws770"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GrabAttackData" format=3 uid="uid://4gl5gqpprlr0"]
+
+[ext_resource type="Script" uid="uid://dkcrnrvokllet" path="res://scripts/combat/grabFrameData.gd" id="1_ea5v8"]
+[ext_resource type="Script" uid="uid://pslcfhptfwp6" path="res://scripts/combat/grabAttackData.gd" id="2_g3tfi"]
+
+[sub_resource type="Resource" id="Resource_3c47y"]
+script = ExtResource("1_ea5v8")
+metadata/_custom_type_script = "uid://dkcrnrvokllet"
+
+[resource]
+script = ExtResource("2_g3tfi")
+grab_frames = Array[ExtResource("1_ea5v8")]([SubResource("Resource_3c47y")])
+metadata/_custom_type_script = "uid://pslcfhptfwp6"

@@ -25,6 +25,8 @@
 [ext_resource type="Script" uid="uid://b2vbvqmtqo8jh" path="res://scripts/components/EXVisualEffects.gd" id="23_jw02x"]
 [ext_resource type="Script" uid="uid://cedxp0fuv0ppp" path="res://scripts/playerStates/guard_break.gd" id="24_ra05w"]
 [ext_resource type="Script" uid="uid://djaou5rd6bju" path="res://scripts/components/movement_vfx_component.gd" id="25_ubqn5"]
+[ext_resource type="Script" uid="uid://1xvxwu04yy54" path="res://scripts/playerStates/grab.gd" id="25_wonar"]
+[ext_resource type="Script" uid="uid://bxqs4mplj8ic3" path="res://scripts/components/slideOffComponent.gd" id="26_gyxiy"]
 
 [node name="basePlayer" type="CharacterBody2D" unique_id=1208209418 node_paths=PackedStringArray("visuals", "dash_component", "air_dash_component", "block_component") groups=["player"]]
 collision_layer = 2
@@ -45,16 +47,23 @@ position = Vector2(1, 6.5)
 [node name="Visuals" type="Node2D" parent="." unique_id=890805793]
 
 [node name="Hurtbox" type="Area2D" parent="Visuals" unique_id=1319678047 node_paths=PackedStringArray("character", "health_component")]
+position = Vector2(-8, -1)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("5_smehm")
 character = NodePath("../..")
 health_component = NodePath("../../HealthComponent")
 metadata/_custom_type_script = "uid://2ol7mgcjfs3d"
+metadata/collision_preset_name = &"hurtbox"
+metadata/collision_preset_id = &"6076034784126792474"
 
 [node name="crouchHurtbox" type="Area2D" parent="Visuals" unique_id=1238168306]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("5_smehm")
 metadata/_custom_type_script = "uid://2ol7mgcjfs3d"
+metadata/collision_preset_name = &"hurtbox"
+metadata/collision_preset_id = &"6076034784126792474"
 
 [node name="light1" type="Area2D" parent="Visuals" unique_id=326006609 node_paths=PackedStringArray("character")]
 collision_layer = 4
@@ -130,6 +139,7 @@ metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
 
 [node name="attack" type="Node" parent="FiniteStateMachine" unique_id=1005707244]
 script = ExtResource("11_0u7ka")
+jump_input = &"jump"
 metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
 
 [node name="dash" type="Node" parent="FiniteStateMachine" unique_id=233466675]
@@ -164,5 +174,14 @@ metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
 script = ExtResource("24_ra05w")
 metadata/_custom_type_script = "uid://c7y1pdo4tg8dn"
 
+[node name="grab" type="Node" parent="FiniteStateMachine" unique_id=1848630702]
+script = ExtResource("25_wonar")
+
 [node name="MovementVFXComponent" type="Node" parent="." unique_id=1465679360]
 script = ExtResource("25_ubqn5")
+
+[node name="SlideOffComponent" type="Node" parent="." unique_id=151453154]
+script = ExtResource("26_gyxiy")
+slide_speed = 150.0
+slide_duration = 0.01
+metadata/_custom_type_script = "uid://bxqs4mplj8ic3"

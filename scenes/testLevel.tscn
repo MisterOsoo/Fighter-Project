@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://3bclsgo1d1ya" path="res://assets/oak_woods_v1.0/tileset/oak_woods_tileset.png" id="8_d18do"]
 [ext_resource type="Script" uid="uid://cmdyxxpmvstsw" path="res://scripts/UI/commandMenuManager.gd" id="12_7eys6"]
 [ext_resource type="PackedScene" uid="uid://cep3b6yxynnrh" path="res://scenes/enemy/test_rat.tscn" id="12_31r7n"]
-[ext_resource type="PackedScene" uid="uid://bv74bf0nm0nva" path="res://scenes/players/roxy.tscn" id="12_p4adi"]
+[ext_resource type="PackedScene" uid="uid://gwloavenp71g" path="res://scenes/players/champrine.tscn" id="12_p4adi"]
 [ext_resource type="PackedScene" uid="uid://bv3u0dmwc1s0k" path="res://scenes/command_menu_ui.tscn" id="13_2tael"]
 [ext_resource type="PackedScene" uid="uid://cyd8ahtaqegfy" path="res://scenes/health_bars.tscn" id="14_vtflf"]
 [ext_resource type="PackedScene" uid="uid://b1toatsibbio4" path="res://scenes/super_bar.tscn" id="15_vtflf"]
@@ -570,8 +570,8 @@ metadata/_custom_type_script = "uid://cmdyxxpmvstsw"
 
 [node name="commandMenuUI" parent="." unique_id=2073219795 instance=ExtResource("13_2tael")]
 
-[node name="Roxy" parent="." unique_id=1208209418 instance=ExtResource("12_p4adi")]
-position = Vector2(381, 419)
+[node name="champrine" parent="." unique_id=1208209418 instance=ExtResource("12_p4adi")]
+position = Vector2(397, 424)
 
 [node name="testRat" parent="." unique_id=468140087 instance=ExtResource("12_31r7n")]
 position = Vector2(479, 418.99997)

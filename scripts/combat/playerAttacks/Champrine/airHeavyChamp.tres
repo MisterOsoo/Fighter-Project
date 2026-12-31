@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://cv5cxyw2e7ilw"]
+
+[ext_resource type="Script" uid="uid://baru8ib5ws770" path="res://scripts/combat/attackData.gd" id="1_uw5kq"]
+
+[resource]
+script = ExtResource("1_uw5kq")
+attack_name = "airHeavy"
+animation_name = &"airHeavy"
+ground_only = false
+air_only = true
+lock_horizontal_movement = false
+metadata/_custom_type_script = "uid://baru8ib5ws770"

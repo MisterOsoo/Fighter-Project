@@ -1,4 +1,3 @@
-
 extends State
 class_name AttackState
 
@@ -6,11 +5,17 @@ class_name AttackState
 #region Attack Settings
 
 @export_group("Ground Attacks")
+
 @export var light_attack: AttackData
 @export var heavy_attack: AttackData
+
+@export_group("Crouching Attacks")
+
+@export var crouch_light_attack: AttackData
 @export var crouch_heavy_attack: AttackData
 
 @export_group("Air Attacks")
+
 @export var air_light_attack: AttackData
 @export var air_heavy_attack: AttackData
 
@@ -20,6 +25,7 @@ class_name AttackState
 #region Input Settings
 
 @export_group("Input")
+
 @export var light_input: StringName = &"lightAtk"
 @export var heavy_input: StringName = &"heavyAtk"
 @export var jump_input: StringName = &"ui_accept"
@@ -30,6 +36,7 @@ class_name AttackState
 #region Combo Settings
 
 @export_group("Combo")
+
 @export_range(0, 20, 1)
 var input_buffer_frames: int = 4
 
@@ -39,6 +46,7 @@ var input_buffer_frames: int = 4
 #region Jump Cancel Settings
 
 @export_group("Jump Cancel")
+
 @export var hold_jump_buffer_until_cancel: bool = true
 
 @export_range(0, 60, 1)
@@ -50,6 +58,7 @@ var jump_buffer_frames: int = 5
 #region Landing Cancel Settings
 
 @export_group("Landing Cancel")
+
 @export var enable_landing_cancel: bool = true
 
 #endregion
@@ -142,19 +151,39 @@ func request_attack(attack_type: StringName) -> void:
 
 	var airborne: bool = not player.is_on_floor()
 
+	var crouching: bool = (
+		not airborne
+		and Input.is_action_pressed(player.crouch_input)
+	)
+
 	match attack_type:
+
 		&"light":
-			requested_attack = (
-				air_light_attack if airborne else light_attack
-			)
+			if airborne:
+				requested_attack = air_light_attack
+
+			elif crouching:
+				requested_attack = crouch_light_attack
+
+			else:
+				requested_attack = light_attack
 
 		&"heavy":
 			if airborne:
 				requested_attack = air_heavy_attack
-			elif Input.is_action_pressed(player.crouch_input):
+
+			elif crouching:
 				requested_attack = crouch_heavy_attack
+
 			else:
 				requested_attack = heavy_attack
+
+		&"crouch_light":
+			requested_attack = (
+				crouch_light_attack
+				if not airborne
+				else null
+			)
 
 		&"crouch_heavy":
 			requested_attack = (
@@ -204,16 +233,19 @@ func PhysicsUpdate(_delta: float) -> void:
 	if try_landing_cancel():
 		return
 
+	# Jump cancel input.
 	if current_attack.jump_cancelable:
 		if InputMap.has_action(jump_input):
 			if Input.is_action_just_pressed(jump_input):
 				jump_buffered = true
 				jump_buffer_remaining = jump_buffer_frames + 1
 
+	# Light attack buffer.
 	if InputMap.has_action(light_input):
 		if Input.is_action_just_pressed(light_input):
 			buffer_input(&"light")
 
+	# Heavy attack buffer.
 	if InputMap.has_action(heavy_input):
 		if Input.is_action_just_pressed(heavy_input):
 			buffer_input(&"heavy")
@@ -224,6 +256,7 @@ func PhysicsUpdate(_delta: float) -> void:
 	if try_combo_cancel():
 		return
 
+	# Update jump buffer.
 	if jump_buffered and not hold_jump_buffer_until_cancel:
 		jump_buffer_remaining -= 1
 
@@ -231,6 +264,7 @@ func PhysicsUpdate(_delta: float) -> void:
 			jump_buffered = false
 			jump_buffer_remaining = 0
 
+	# Update attack buffer.
 	if buffer_frames_remaining > 0:
 		buffer_frames_remaining -= 1
 
@@ -311,6 +345,7 @@ func start_attack(attack: AttackData) -> void:
 			"Missing attack animation: " +
 			str(attack.animation_name)
 		)
+
 		attack_finished = true
 		return
 
@@ -346,16 +381,24 @@ func get_crouch_state() -> CrouchState:
 	return null
 
 
+func is_crouching_attack(attack: AttackData) -> bool:
+	if attack == null:
+		return false
+
+	return (
+		attack == crouch_light_attack
+		or attack == crouch_heavy_attack
+	)
+
+
 func update_crouching_hurtbox(attack: AttackData) -> void:
 	var crouch_state: CrouchState = get_crouch_state()
 
 	if crouch_state == null:
 		return
 
-	crouch_attack_active = (
-		attack == crouch_heavy_attack
-		and crouch_heavy_attack != null
-	)
+	# Both crouching attacks use the crouching hurtbox.
+	crouch_attack_active = is_crouching_attack(attack)
 
 	crouch_state.set_crouching_hurtbox(
 		crouch_attack_active
@@ -375,10 +418,14 @@ func restore_crouching_hurtbox() -> void:
 
 	var should_crouch: bool = (
 		player.is_on_floor()
+		and not player.isStunned
+		and not player.is_dead
 		and Input.is_action_pressed(player.crouch_input)
 	)
 
-	crouch_state.set_crouching_hurtbox(should_crouch)
+	crouch_state.set_crouching_hurtbox(
+		should_crouch
+	)
 
 #endregion
 
@@ -411,6 +458,7 @@ func apply_hitbox_bounce_settings(attack: AttackData) -> void:
 
 			hitbox.bounce_speed = attack.bounce_speed
 			hitbox.bounce_hitstun = attack.bounce_hitstun
+
 		else:
 			hitbox.enable_ground_bounce = false
 
@@ -557,6 +605,7 @@ func try_combo_cancel() -> bool:
 	var next_attack: AttackData
 
 	match buffered_input:
+
 		&"light":
 			next_attack = current_attack.next_light_attack
 

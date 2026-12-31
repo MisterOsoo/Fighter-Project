@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bditryxyt17e6" path="res://assets/Training Dummy 2D Pixel Art/IDLE.png" id="6_hddcy"]
 [ext_resource type="Script" uid="uid://dskndl01dtv8w" path="res://addons/activeFrameHitbox/components/healthComponent.gd" id="8_m6xck"]
 [ext_resource type="Script" uid="uid://ih26uf4a7jn5" path="res://scripts/cameraBounds.gd" id="9_jngw7"]
+[ext_resource type="Script" uid="uid://bxqs4mplj8ic3" path="res://scripts/components/slideOffComponent.gd" id="9_swoe6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d66vs"]
+radius = 11.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k5f3b"]
 size = Vector2(27.50003, 40.00004)
@@ -199,15 +201,19 @@ animations = [{
 }]
 
 [node name="dummy" type="CharacterBody2D" unique_id=1271576175 node_paths=PackedStringArray("visuals", "anim", "health_component") groups=["enemy"]]
+collision_layer = 2
+collision_mask = 3
 floor_max_angle = 0.0
 script = ExtResource("1_us81u")
 visuals = NodePath("Visuals")
 anim = NodePath("Visuals/AnimatedSprite2D")
 death_animation = "death"
 health_component = NodePath("HealthComponent")
+metadata/collision_preset_name = &"character"
+metadata/collision_preset_id = &"5636937737735867000"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=65043293]
-position = Vector2(0, 10)
+position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_d66vs")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=953624560]
@@ -237,3 +243,9 @@ metadata/_custom_type_script = "uid://dskndl01dtv8w"
 [node name="CameraBounds" type="Node" parent="." unique_id=917848698]
 script = ExtResource("9_jngw7")
 metadata/_custom_type_script = "uid://ih26uf4a7jn5"
+
+[node name="SlideOffComponent" type="Node" parent="." unique_id=700979796]
+script = ExtResource("9_swoe6")
+slide_speed = 150.0
+slide_duration = 0.01
+metadata/_custom_type_script = "uid://bxqs4mplj8ic3"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackData" format=3 uid="uid://80rvstoowhne"]
+
+[ext_resource type="Resource" uid="uid://cv5cxyw2e7ilw" path="res://scripts/combat/playerAttacks/Champrine/airHeavyChamp.tres" id="1_k8h1i"]
+[ext_resource type="Script" uid="uid://baru8ib5ws770" path="res://scripts/combat/attackData.gd" id="2_mckl5"]
+
+[resource]
+script = ExtResource("2_mckl5")
+attack_name = "airLight"
+animation_name = &"airLight"
+ground_only = false
+air_only = true
+next_heavy_attack = ExtResource("1_k8h1i")
+cancel_start_frame = 1
+cancel_end_frame = 2
+require_hit_to_cancel = true
+lock_horizontal_movement = false
+metadata/_custom_type_script = "uid://baru8ib5ws770"

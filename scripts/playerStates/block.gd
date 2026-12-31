@@ -1,4 +1,3 @@
-
 extends State
 class_name BlockState
 
@@ -9,6 +8,10 @@ class_name BlockState
 
 @export var standing_block_animation: String = "block"
 @export var crouching_block_animation: String = "crouchblock"
+
+@export_group("Crouch Recovery")
+
+@export var skip_crouch_transition: bool = true
 
 #endregion
 
@@ -26,9 +29,18 @@ class_name BlockState
 #endregion
 
 
+#region Internal Variables
+
+var was_crouch_blocking: bool = false
+
+#endregion
+
+
 #region State Functions
 
 func Enter() -> void:
+	was_crouch_blocking = false
+
 	if block_component == null:
 		return_to_movement()
 		return
@@ -36,6 +48,10 @@ func Enter() -> void:
 	if not block_component.is_blocking:
 		return_to_movement()
 		return
+
+	was_crouch_blocking = (
+		block_component.is_crouch_blocking
+	)
 
 	player.velocity.x = 0.0
 	player.jump_horizontal_velocity = 0.0
@@ -60,10 +76,15 @@ func PhysicsUpdate(_delta: float) -> void:
 	player.velocity.x = 0.0
 	player.jump_horizontal_velocity = 0.0
 
-	update_block_hurtbox()
-	play_block_animation()
+	if block_component.is_blocking:
+		was_crouch_blocking = (
+			block_component.is_crouch_blocking
+		)
+
+		update_block_hurtbox()
 
 	if block_component.blockstun_timer > 0.0:
+		play_block_animation()
 		return
 
 	block_component.end_block()
@@ -91,7 +112,57 @@ func play_block_animation() -> void:
 	if block_component.is_crouch_blocking:
 		animation_name = crouching_block_animation
 
+	# Prevent restarting a finished block animation.
+	if player.anim.animation == StringName(animation_name):
+		return
+
 	player.play_animation(animation_name)
+
+
+func restore_crouch_animation() -> void:
+	if player.anim == null:
+		return
+
+	if player.anim.sprite_frames == null:
+		return
+
+	var crouch_state: CrouchState = (
+		fsm.states.get("crouch") as CrouchState
+	)
+
+	if crouch_state == null:
+		return
+
+	if fsm.current_state != crouch_state:
+		return
+
+	var animation_name: StringName = StringName(
+		crouch_state.crouch_animation
+	)
+
+	if not player.anim.sprite_frames.has_animation(
+		animation_name
+	):
+		return
+
+	var frame_count: int = (
+		player.anim.sprite_frames.get_frame_count(
+			animation_name
+		)
+	)
+
+	if frame_count <= 0:
+		return
+
+	# Return directly to the fully crouched pose.
+	player.anim.play(animation_name)
+
+	player.anim.set_frame_and_progress(
+		frame_count - 1,
+		0.0
+	)
+
+	player.anim.pause()
 
 #endregion
 
@@ -129,7 +200,16 @@ func return_to_movement() -> void:
 		return
 
 	if Input.is_action_pressed(player.crouch_input):
+		var restore_pose: bool = (
+			was_crouch_blocking
+			and skip_crouch_transition
+		)
+
 		transition_to("crouch")
+
+		if restore_pose:
+			restore_crouch_animation()
+
 		return
 
 	var direction: float = Input.get_axis(

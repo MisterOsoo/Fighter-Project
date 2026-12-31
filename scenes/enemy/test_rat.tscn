@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://uvssx6ebtd2e" path="res://scenes/projectiles/swirling_slash.tscn" id="13_erm7n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bso8f"]
-radius = 7.5
+radius = 4.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fmyqj"]
 atlas = ExtResource("2_d1wj3")
@@ -506,7 +506,7 @@ metadata/collision_preset_name = &"character"
 metadata/collision_preset_id = &"5636937737735867000"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=261309969]
-position = Vector2(0, 9)
+position = Vector2(0, 12)
 shape = SubResource("CircleShape2D_bso8f")
 
 [node name="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(1271988173) index="0" unique_id=67492509]
@@ -537,7 +537,6 @@ attack_animation = "light1"
 active_frames = Array[int]([4])
 damage = 20
 knockback = 20.0
-knockup = 10.0
 screen_shake_duration = 0.11
 impact_fx_scene = ExtResource("6_avj4k")
 blockstun_duration = 0.24
@@ -546,6 +545,7 @@ metadata/collision_preset_name = &"hitbox"
 metadata/collision_preset_id = &"6727274713129075"
 
 [node name="HitboxCollision" type="CollisionShape2D" parent="Visuals/light1" index="0" unique_id=780380508]
+visible = false
 position = Vector2(6, 3.5)
 shape = SubResource("RectangleShape2D_fmyqj")
 debug_color = Color(1, 1, 0, 0.3)
@@ -560,7 +560,6 @@ attack_animation = "heavy1"
 active_frames = Array[int]([7])
 damage = 30
 knockback = 50.0
-knockup = 10.0
 impact_fx_scene = ExtResource("6_avj4k")
 blockstun_duration = 0.35
 metadata/_custom_type_script = "uid://dq1wo7xx4vfdo"
@@ -568,6 +567,7 @@ metadata/collision_preset_name = &"hitbox"
 metadata/collision_preset_id = &"6727274713129075"
 
 [node name="HitboxCollision" type="CollisionShape2D" parent="Visuals/heavy1" index="0" unique_id=933330094]
+visible = false
 position = Vector2(7, 2.5)
 shape = SubResource("RectangleShape2D_86830")
 debug_color = Color(1, 1, 0, 0.3)
@@ -591,11 +591,15 @@ trainer_block_chance = 80.0
 trainer_crouch_block_chance = 80.0
 trainer_debug_retreat = true
 
-[node name="CollisionShape2D" parent="detection" parent_id_path=PackedInt32Array(1383988391) index="0" unique_id=1517841327]
+[node name="detection" parent="." index="5" unique_id=1383988391]
+visible = false
+
+[node name="CollisionShape2D" parent="detection" index="0" unique_id=1517841327]
 position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_ea3ej")
 
 [node name="BlockComponent" parent="." index="6" unique_id=1609530659 node_paths=PackedStringArray("special_meter")]
+visible = false
 collision_layer = 0
 collision_mask = 4
 shape_type = 1

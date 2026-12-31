@@ -15,6 +15,7 @@ class_name CrouchState
 
 @export_group("Attack Settings")
 
+@export var light_input: StringName = &"lightAtk"
 @export var heavy_input: StringName = &"heavyAtk"
 
 #endregion
@@ -32,6 +33,10 @@ class_name CrouchState
 
 #region References
 
+@export_group("References")
+
+@export var attack_state: AttackState
+
 @onready var player: BasePlayer = (
 	get_parent().get_parent() as BasePlayer
 )
@@ -43,6 +48,12 @@ class_name CrouchState
 
 func _ready() -> void:
 	set_crouching_hurtbox(false)
+
+	if attack_state == null:
+		for child in get_parent().get_children():
+			if child is AttackState:
+				attack_state = child as AttackState
+				break
 
 #endregion
 
@@ -62,6 +73,10 @@ func Enter() -> void:
 	player.jump_transition_finished = false
 
 	set_crouching_hurtbox(true)
+
+	# Allow simultaneous crouch and attack inputs.
+	if try_crouching_attack():
+		return
 
 	play_crouch_animation(true)
 
@@ -84,19 +99,15 @@ func PhysicsUpdate(_delta: float) -> void:
 	player.velocity.x = 0.0
 	player.jump_horizontal_velocity = 0.0
 
-	# Crouching heavy attack.
-	if InputMap.has_action(heavy_input):
-		if Input.is_action_just_pressed(heavy_input):
-			request_crouch_heavy()
-			return
-
-	# Return to normal movement.
+	# Stop crouching when down is released.
 	if not Input.is_action_pressed(player.crouch_input):
 		player.update_ground_state()
 		return
 
-	# Restore the crouch animation if another
-	# animation overwrites it.
+	# Check light and heavy attacks.
+	if try_crouching_attack():
+		return
+
 	play_crouch_animation()
 
 
@@ -109,6 +120,63 @@ func Exit() -> void:
 
 	if not keep_crouching:
 		set_crouching_hurtbox(false)
+
+#endregion
+
+
+#region Crouching Attacks
+
+func try_crouching_attack() -> bool:
+	if attack_state == null:
+		return false
+
+	if not player.can_use_ground_states():
+		return false
+
+	if not Input.is_action_pressed(player.crouch_input):
+		return false
+
+	# Crouching light attack.
+	if InputMap.has_action(light_input):
+		if Input.is_action_just_pressed(light_input):
+
+			if attack_state.crouch_light_attack == null:
+				push_warning(
+					"CrouchState: Crouch Light AttackData not assigned."
+				)
+				return false
+
+			if not attack_state.is_attack_allowed(
+				attack_state.crouch_light_attack
+			):
+				return false
+
+			attack_state.request_attack(&"crouch_light")
+
+			transition_to("attack")
+			return true
+
+	# Crouching heavy attack.
+	if InputMap.has_action(heavy_input):
+		if Input.is_action_just_pressed(heavy_input):
+
+			if attack_state.crouch_heavy_attack == null:
+				push_warning(
+					"CrouchState: Crouch Heavy AttackData not assigned."
+				)
+				return false
+
+			if not attack_state.is_attack_allowed(
+				attack_state.crouch_heavy_attack
+			):
+				return false
+
+			attack_state.request_attack(&"crouch_heavy")
+
+			transition_to("attack")
+			return true
+
+	return false
 
 #endregion
 
@@ -127,65 +195,25 @@ func play_crouch_animation(
 	if not player.anim.sprite_frames.has_animation(
 		crouch_animation
 	):
-		if force_restart:
-			push_warning(
-				"CrouchState: Missing animation: "
-				+ crouch_animation
-			)
-
+		# Fall back to idle if crouch animation is missing.
+		player.play_animation(player.idle_animation)
 		return
 
-	# Force the correct animation upon entering crouch.
 	if force_restart:
 		player.anim.play(crouch_animation)
 		player.anim.set_frame_and_progress(0, 0.0)
 		return
 
-	# Restore crouching if another animation
-	# has overridden it.
 	if player.anim.animation != crouch_animation:
 		player.anim.play(crouch_animation)
 		player.anim.set_frame_and_progress(0, 0.0)
 		return
 
-	# Restart stopped looping animations.
-	# Non-looping crouches can hold their final pose.
 	if not player.anim.is_playing():
 		if player.anim.sprite_frames.get_animation_loop(
 			crouch_animation
 		):
 			player.anim.play(crouch_animation)
-
-#endregion
-
-
-#region Crouch Attack
-
-func request_crouch_heavy() -> void:
-	if player == null or player.fsm == null:
-		return
-
-	var attack_state: AttackState = null
-
-	for child in player.fsm.get_children():
-		if child is AttackState:
-			attack_state = child as AttackState
-			break
-
-	if attack_state == null:
-		push_warning(
-			"CrouchState: AttackState not found."
-		)
-		return
-
-	if attack_state.crouch_heavy_attack == null:
-		push_warning(
-			"CrouchState: Crouch Heavy AttackData not assigned."
-		)
-		return
-
-	attack_state.request_attack(&"crouch_heavy")
-	transition_to("attack")
 
 #endregion
 
